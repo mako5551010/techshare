@@ -1,3 +1,4 @@
+
 import { Link } from 'react-router-dom'
 import { useAuth } from '../../contexts/AuthContext'
 
@@ -5,27 +6,36 @@ function Layout({ children }) {
   const { user, login, logout } = useAuth()
 
   return (
-    <div>
-      <header>
-        <Link to="/">TechShare</Link>
+    <div className="app-layout">
+      <header className="site-header">
+        <div className="header-inner">
+          <Link to="/" className="site-logo">
+            TechShare
+          </Link>
 
-        <nav>
-          {user ? (
-            <>
-              <span>{user.name}</span>
-              <Link to="/create">記事を書く</Link>
-              <button onClick={logout}>ログアウト</button>
-            </>
-          ) : (
-            <button onClick={login}>ログイン</button>
-          )}
-        </nav>
+          <nav className="header-nav">
+            {user ? (
+              <>
+                <span className="header-user">ユーザ：{user.name}</span>
+                <Link to="/create" className="header-link">
+                  記事を書く
+                </Link>
+                <button className="header-button" onClick={logout}>
+                  ログアウト
+                </button>
+              </>
+            ) : (
+              <button className="header-button" onClick={login}>
+                ログイン
+              </button>
+            )}
+          </nav>
+        </div>
       </header>
 
-      <main>{children}</main>
+      <main className="main-content">{children}</main>
     </div>
   )
 }
 
 export default Layout
-

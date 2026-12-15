@@ -1,37 +1,51 @@
 {
   "articles": [
     {
-      "id": "1",
+      "id": 1,
       "title": "React Hooksの完全理解",
       "content": "## React Hooksとは\n\nReactの状態管理や副作用を扱う仕組みです。\n\n### 主なHooks\n\n- useState\n- useEffect\n- useContext\n\nreactの開発では、Hooksを活用することでコンポーネントの処理を整理できます。",
       "author": "テック太郎",
       "createdAt": "2026-05-14"
     },
     {
-      "id": "2",
+      "id": 2,
       "title": "Tailwind CSSで爆速コーディング",
       "content": "Tailwind CSSを使って効率よくWebデザインを作成します。\n\n- ユーティリティクラス\n- レスポンシブデザイン",
       "author": "タイルさん",
       "createdAt": "2026-05-15"
     },
     {
-      "id": "3",
+      "id": 3,
       "title": "JavaScriptの非同期処理を学ぼう",
       "content": "## 非同期処理とは\n\nJavaScriptでは時間のかかる処理を効率よく実行できます。\n\n- Promise\n- async / await\n- fetch",
       "author": "非同期さん",
       "createdAt": "2026-05-16"
     },
     {
-      "id": "4",
+      "id": 4,
       "title": "CSS Gridの基本",
-      "content": "## CSS Gridとは\n\nGridレイアウトを使ってWebページを配置します。\n\n- display: grid\n- grid-template-columns\n- gap",
-      "author": "Gitさん",
+      "content": "## CSS Gridとは\n\nGridレイアウトを使ってWebページを配置します。\n\n- display: grid\n- grid-template-columns\n- gap１",
+      "author": "Tech Taro",
       "createdAt": "2026-05-17"
     },
     {
-      "id": 5,
-      "title": "テスト",
-      "content": "テスト１",
+      "id": 1797333335281,
+      "title": "ふぁら",
+      "content": "らえら",
+      "author": "Tech Taro",
+      "createdAt": "2026-12-15"
+    },
+    {
+      "id": 1797333843189,
+      "title": "ｑれｒ",
+      "content": "ｆらえ",
+      "author": "Tech Taro",
+      "createdAt": "2026-12-15"
+    },
+    {
+      "id": 1797333892561,
+      "title": "ふぁｄ",
+      "content": "ｆ",
       "author": "Tech Taro",
       "createdAt": "2026-12-15"
     }

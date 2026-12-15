@@ -71,7 +71,9 @@ function Article() {
     return (
       <section>
         <p>{error}</p>
-        <Link to="/">記事一覧へ戻る</Link>
+        <Link to="/" className="article-back-link">
+        記事一覧へ戻る
+        </Link>
       </section>
     )
   }
@@ -90,14 +92,27 @@ function Article() {
       </ReactMarkdown>
 
       {isAuthor && (
-        <div>
-          <Link to={`/edit/${article.id}`}>編集</Link>
-          <button onClick={handleDelete}>削除</button>
-        </div>
+      <div className="article-actions">
+        <Link
+          to={`/edit/${article.id}`}
+          className="article-edit-button"
+        >
+          編集
+        </Link>
+
+        <button
+          className="article-delete-button"
+          onClick={handleDelete}
+        >
+          削除
+        </button>
+      </div>
       )}
 
       <p>
-        <Link to="/">記事一覧へ戻る</Link>
+        <Link to="/" className="article-back-link">
+        記事一覧へ戻る
+        </Link>
       </p>
     </article>
   )

@@ -108,15 +108,18 @@ function Editor() {
   }
 
   return (
-    <section>
-      <h1>{isEdit ? '記事を編集' : '記事を書く'}</h1>
+    <section className="editor-page">
+      <h1 className="editor-heading">
+        {isEdit ? '記事を編集' : '記事を書く'}
+      </h1>
 
-      {error && <p>{error}</p>}
+      {error && <p className="editor-error">{error}</p>}
 
       <form onSubmit={handleSubmit}>
-        <div>
+        <div className="editor-title-field">
           <label htmlFor="title">タイトル</label>
           <input
+            className="editor-title-input"
             id="title"
             type="text"
             value={title}
@@ -124,9 +127,10 @@ function Editor() {
           />
         </div>
 
-        <div>
+        <div className="editor-content-field">
           <label htmlFor="content">本文（Markdown対応）</label>
           <textarea
+            className="editor-content-input"
             id="content"
             value={content}
             onChange={(e) => setContent(e.target.value)}
@@ -134,15 +138,32 @@ function Editor() {
           />
         </div>
 
-        <button type="submit">
-          {isEdit ? '更新する' : '投稿する'}
-        </button>
-      </form>
+        <div className="editor-preview-section">
+          <h2>プレビュー</h2>
 
-      <div>
-        <h2>プレビュー</h2>
-        <ReactMarkdown>{content}</ReactMarkdown>
-      </div>
+          <div className="editor-preview-grid">
+            <div className="editor-preview">
+              <ReactMarkdown>{content}</ReactMarkdown>
+            </div>
+
+            <div className="editor-preview editor-preview-empty"></div>
+          </div>
+        </div>
+
+        <div className="editor-actions">
+          <button type="submit" className="editor-submit-button">
+            {isEdit ? '更新する' : '投稿する'}
+          </button>
+
+          <button
+            type="button"
+            className="editor-cancel-button"
+            onClick={() => navigate('/')}
+          >
+            キャンセル
+          </button>
+        </div>
+      </form>
     </section>
   )
 }
