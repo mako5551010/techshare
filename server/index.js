@@ -5,7 +5,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 
 const app = express();
-const PORT = 3001;
+const PORT = process.env.PORT || 3001;
 
 // ミドルウェア
 app.use(cors());
@@ -36,7 +36,31 @@ app.get('/api/articles', async (req, res) => {
   }
 });
 
-// ② 新しい記事を投稿
+// ② 記事詳細を取得
+app.get('/api/articles/:id', async (req, res) => {
+  try {
+    const id = Number(req.params.id);
+
+    const articles = await readArticles();
+    const article = articles.find(
+      article => Number(article.id) === id
+    );
+
+    if (!article) {
+      return res.status(404).json({
+        message: '記事が見つかりません'
+      });
+    }
+
+    res.json(article);
+  } catch (error) {
+    res.status(500).json({
+      message: '記事の取得に失敗しました'
+    });
+  }
+});
+
+// ③ 新しい記事を投稿
 app.post('/api/articles', async (req, res) => {
   try {
     const { title, content, author } = req.body;
@@ -66,7 +90,7 @@ app.post('/api/articles', async (req, res) => {
   }
 });
 
-// ③ 記事を編集
+// ④ 記事を編集
 app.put('/api/articles/:id', async (req, res) => {
   try {
     const id = Number(req.params.id);
@@ -79,8 +103,10 @@ app.put('/api/articles/:id', async (req, res) => {
     }
 
     const articles = await readArticles();
-    const index = articles.findIndex(article => Number(article.id) === id);
-    
+    const index = articles.findIndex(
+      article => Number(article.id) === id
+    );
+
     if (index === -1) {
       return res.status(404).json({
         message: '記事が見つかりません'
@@ -103,12 +129,14 @@ app.put('/api/articles/:id', async (req, res) => {
   }
 });
 
-// ④ 記事を削除
+// ⑤ 記事を削除
 app.delete('/api/articles/:id', async (req, res) => {
   try {
     const id = Number(req.params.id);
     const articles = await readArticles();
-    const filteredArticles = articles.filter(article => article.id !== id);
+    const filteredArticles = articles.filter(
+      article => Number(article.id) !== id
+    );
 
     if (filteredArticles.length === articles.length) {
       return res.status(404).json({
