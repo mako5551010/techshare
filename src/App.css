@@ -178,6 +178,7 @@
   line-height: 1.8;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 3;
+  line-clamp: 3;
 }
 
 /* 著者・作成日 */
@@ -312,10 +313,6 @@
   margin-top: 0;
 }
 
-/* 右側は空欄 */
-.editor-preview-empty {
-  /* 表示内容なし */
-}
 
 /* 投稿・キャンセルボタン */
 .editor-actions {
