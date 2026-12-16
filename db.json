@@ -4,7 +4,7 @@
       "id": 1,
       "title": "React Hooksの完全理解",
       "content": "## React Hooksとは\n\nReactの状態管理や副作用を扱う仕組みです。\n\n### 主なHooks\n\n- useState\n- useEffect\n- useContext\n\nreactの開発では、Hooksを活用することでコンポーネントの処理を整理できます。",
-      "author": "テック太郎",
+      "author": "Tech Taro",
       "createdAt": "2026-05-14"
     },
     {
