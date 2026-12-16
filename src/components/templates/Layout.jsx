@@ -16,7 +16,7 @@ function Layout({ children }) {
           <nav className="header-nav">
             {user ? (
               <>
-                <span className="header-user">ユーザ：{user.name}</span>
+                <span className="header-user">ようこそ、{user.name}さん</span>
                 <Link to="/create" className="header-link">
                   記事を書く
                 </Link>
